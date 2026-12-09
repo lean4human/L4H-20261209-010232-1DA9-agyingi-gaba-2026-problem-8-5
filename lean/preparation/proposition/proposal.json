@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Which complete lattices occur, up to lattice isomorphism, as the specialization order of a bounded $q$-hyperconvex $T_0$-quasi-metric space?",
+      "id": "whole-specialization-lattice",
+      "lean_fragment": "∀ (L : Type u) (_ : CompleteLattice L),\n    AgyingiGaba85.Realizable L ↔ AgyingiGaba85.HasAction L",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $T_0$-quasi-metric has finite nonnegative real values, vanishes on the diagonal, obeys the directed triangle inequality, and separates points when both directed distances vanish. Boundedness is a finite uniform bound on the distances. Its specialization order is $x\\le_d y$ if and only if $d(x,y)=0$.",
+      "id": "bounded-directed-distance",
+      "lean_fragment": "∃ d : L → L → ℝ≥0, ∃ D : ℝ≥0,\n    (∀ x y, d x y ≤ D) ∧\n    (∀ x y z, d x z ≤ d x y + d y z) ∧\n    (∀ x y, d x y = 0 ↔ x ≤ y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the $q$-hyperconvexity condition, every family $(x_i,r_i,s_i)$ with nonnegative real radii and $d(x_i,x_j)\\le r_i+s_j$ for all ordered pairs has a point $z$ with $d(x_i,z)\\le r_i$ and $d(z,x_i)\\le s_i$ for every $i$.",
+      "id": "double-ball-intersection",
+      "lean_fragment": "∀ S : Set (L × ℝ≥0 × ℝ≥0),\n    (∀ p ∈ S, ∀ q ∈ S, d p.1 q.1 ≤ p.2.1 + q.2.2) →\n    ∃ z : L, ∀ p ∈ S, d p.1 z ≤ p.2.1 ∧ d z p.1 ≤ p.2.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F_0(x)=x$ and $F_D(x)=\\bot$ for all $x\\in L$.",
+      "id": "identity-and-uniform-bottom",
+      "lean_fragment": "∃ F : ℝ≥0 → L → L, ∃ D : ℝ≥0,\n    (∀ x, F 0 x = x) ∧\n    (∀ x, F D x = ⊥)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F_{r+s}(x)=F_r(F_s(x))$ for all $r,s\\ge 0$ and $x\\in L$.",
+      "id": "additive-composition",
+      "lean_fragment": "(∀ r s x, F (r + s) x = F r (F s x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every $F_r$ is a left adjoint for the lattice order.",
+      "id": "left-adjoints",
+      "lean_fragment": "(∀ r, ∃ G : L → L, GaloisConnection (F r) G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$F_r(x)=\\bigvee_{t>r}F_t(x)$ for all $r\\ge 0$ and $x\\in L$.",
+      "id": "right-limit-law",
+      "lean_fragment": "(∀ r x, F r x = sSup ((fun t => F t x) '' Set.Ioi r))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d123155e85f621c20465726450a8535b032fc7b0",
+  "reading": {
+    "en": {
+      "contribution": "The target characterizes realizability by an additive family of lattice left adjoints. The action at zero is the identity, one finite radius acts as bottom, and every radius satisfies the stated right limit law.",
+      "credit": "Collins Amburo Agyingi and Yaé Ulrich Gaba posed Problem 8.5 in arXiv:2611.32417v2 and proved the precursor power and copower formulas in Proposition 3.3. Codex for Lean4Human supplied the characterization and its Lean proof.",
+      "motivation": "The paper proves that the specialization order of a bounded q-hyperconvex T₀-quasi-metric space is a complete lattice. Problem 8.5 asks which complete lattices arise this way.",
+      "statement": "Which complete lattices occur, up to lattice isomorphism, as the specialization order of a bounded $q$-hyperconvex $T_0$-quasi-metric space?\n\nProve the following characterization. A complete lattice $L$ occurs exactly when there are maps $F_r:L\\to L$ for every $r\\ge 0$ and a finite $D\\ge 0$ with all of these properties.\n\n1. $F_0(x)=x$ and $F_D(x)=\\bot$ for all $x\\in L$.\n2. $F_{r+s}(x)=F_r(F_s(x))$ for all $r,s\\ge 0$ and $x\\in L$.\n3. Every $F_r$ is a left adjoint for the lattice order. In other words, there is a map $G_r:L\\to L$ with $F_r(x)\\le y$ if and only if $x\\le G_r(y)$ for all $x,y\\in L$. Equivalently, $F_r$ preserves arbitrary joins.\n4. $F_r(x)=\\bigvee_{t>r}F_t(x)$ for all $r\\ge 0$ and $x\\in L$.",
+      "title": "Agyingi–Gaba Problem 8.5 on complete lattices realized as specialization orders"
+    },
+    "zh": {
+      "contribution": "形式命题通过一族满足加法复合律的格上左伴随刻画可实现性。零半径对应恒等映射，一个统一的有限半径对应常值底元映射，且每个半径满足题述右极限律。",
+      "credit": "Collins Amburo Agyingi 和 Yaé Ulrich Gaba 在 arXiv:2611.32417v2 中提出问题 8.5，并在命题 3.3 中证明幂与余幂公式。格的刻画及其 Lean 证明由 Codex 为 Lean4Human 给出。",
+      "motivation": "原论文证明了有界 q-超凸 T₀ 拟度量空间的特化序是完备格。问题 8.5 询问哪些完备格可以如此实现。",
+      "statement": "哪些完备格在格同构意义下可实现为有界 $q$-超凸 $T_0$ 拟度量空间的特化序？\n\n证明以下刻画。完备格 $L$ 可实现，当且仅当对每个 $r\\ge 0$ 存在映射 $F_r:L\\to L$，并存在有限的 $D\\ge 0$，使下列性质成立。\n\n1. 对任意 $x\\in L$，有 $F_0(x)=x$ 且 $F_D(x)=\\bot$。\n2. 对任意 $r,s\\ge 0$ 和 $x\\in L$，有 $F_{r+s}(x)=F_r(F_s(x))$。\n3. 每个 $F_r$ 都是格序的左伴随。即存在映射 $G_r:L\\to L$，对任意 $x,y\\in L$，$F_r(x)\\le y$ 当且仅当 $x\\le G_r(y)$。等价地，$F_r$ 保任意上确界。\n4. 对任意 $r\\ge 0$ 和 $x\\in L$，有 $F_r(x)=\\bigvee_{t>r}F_t(x)$。",
+      "title": "Agyingi–Gaba 问题 8.5：可实现为特化序的完备格"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-010232-1DA9-agyingi-gaba-2026-problem-8-5",
+  "review_scope": {
+    "boundary_cases": "Supports the empty family, empty join, zero radii and diameter zero. A complete lattice has a bottom and the singleton realizes the zero-distance case.",
+    "correspondence": {
+      "conclusion": "For every complete lattice L, the existence of a realizing distance is equivalent to the existence of the indicated action. A realizing distance is recovered as the least radius r such that F_r(x) ≤ y.",
+      "correspondence": "A lattice isomorphism transports the distance and double-ball condition to the carrier L. The zero-order equivalence ensures both the diagonal and T₀ separation. Taking the range of an indexed family as a set of triples preserves compatibility and intersection, including the empty family.",
+      "definitions": "Section 2 defines the order by vanishing distance and imposes the ordered two-radius compatibility rule and intersection in equation (1). The target uses finite nonnegative real values, one uniform bound, the triangle inequality and exactly the same zero relation and ordered ball condition.",
+      "hypotheses": "Each carrier L comes with an arbitrary complete lattice structure. The Realizable side quantifies over compatible bounded distances. The HasAction side quantifies over actions satisfying all four laws.",
+      "reviewer": "site-review-mmwQmSUqzEhU63a2xK7TS8jnXw5wYPQyBeqccdtTLEk",
+      "scope": "The characterization concerns the whole bounded space's specialization lattice. Problem 8.4 concerns modularity and occurrence of a sublattice. Problem 8.6 concerns fixed sets and ambient sublattices. The argument applies to all complete lattices, including infinite lattices, without distributivity or compactness assumptions.",
+      "source_statement": "ArXiv:2611.32417v2, §8, Problem 8.5, printed and PDF p. 18 asks which complete lattices occur up to lattice isomorphism as the specialization order of a bounded q-hyperconvex T₀-quasi-metric space. See https://arxiv.org/html/2611.32417v2#S8.Thmtheorem5."
+    },
+    "dependencies": "ArXiv v2 §2 equation (1), Proposition 3.3, Corollary 3.5 and §8 Problem 8.5. The independent solution compiled against the frozen target with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Arbitrary complete lattice on Type u, finite nonnegative real distances and radii (NNReal), and arbitrary sets of center/radii triples.",
+    "nonvacuity": "The singleton lattice and the usual real unit interval are realizable. On a two-element chain, applying the midpoint constraints to the positive directed distance from top to bottom would require a third point.",
+    "preparer": "site-publication-d123155e85f621c20465726450a8535b032fc7b0",
+    "reviewer": "site-review-mmwQmSUqzEhU63a2xK7TS8jnXw5wYPQyBeqccdtTLEk",
+    "source_sha256": "05defaacf7cf8f694fd7899d6f9249b222bc0cf6768cfa2c4a99070669da0f77",
+    "target_digest": "77511078cbc3fc1100779c1467a72ee52582a3b3ce123a0ac729bd09905db6a0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Collins Amburo Agyingi",
+      "Yaé Ulrich Gaba"
+    ],
+    "locator": "arXiv:2611.32417v2, §8, Problem 8.5, printed and PDF p. 18",
+    "path": "README.md",
+    "prior_credit": "Agyingi and Gaba give the power and copower formulas in Proposition 3.3, prove completeness of the specialization order in Corollary 3.5, and characterize q-hyperconvexity for a space with a given distance in Theorem 3.9. Codex for Lean4Human supplies the lattice characterization and its local Lean proof.",
+    "revision": "d123155e85f621c20465726450a8535b032fc7b0",
+    "sha256": "05defaacf7cf8f694fd7899d6f9249b222bc0cf6768cfa2c4a99070669da0f77"
+  },
+  "source_digest": "05defaacf7cf8f694fd7899d6f9249b222bc0cf6768cfa2c4a99070669da0f77",
+  "sources": {
+    "README.md": {
+      "sha256": "05defaacf7cf8f694fd7899d6f9249b222bc0cf6768cfa2c4a99070669da0f77"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.NNReal.Basic\nimport Mathlib.Order.GaloisConnection.Basic\n\nuniverse u\n\nopen scoped NNReal\n\n/-- A family of double balls is represented by the set of its center and radii triples. -/\ndef AgyingiGaba85.QHyperconvex {L : Type u} (d : L → L → ℝ≥0) : Prop :=\n  ∀ S : Set (L × ℝ≥0 × ℝ≥0),\n    (∀ p ∈ S, ∀ q ∈ S, d p.1 q.1 ≤ p.2.1 + q.2.2) →\n    ∃ z : L, ∀ p ∈ S, d p.1 z ≤ p.2.1 ∧ d z p.1 ≤ p.2.2\n\n/-- A compatible distance on the carrier realizes the lattice up to isomorphism. -/\ndef AgyingiGaba85.Realizable (L : Type u) [CompleteLattice L] : Prop :=\n  ∃ d : L → L → ℝ≥0, ∃ D : ℝ≥0,\n    (∀ x y, d x y ≤ D) ∧\n    (∀ x y z, d x z ≤ d x y + d y z) ∧\n    (∀ x y, d x y = 0 ↔ x ≤ y) ∧\n    AgyingiGaba85.QHyperconvex d\n\n/-- A bounded additive family of left adjoints with the right limit law. -/\ndef AgyingiGaba85.HasAction (L : Type u) [CompleteLattice L] : Prop :=\n  ∃ F : ℝ≥0 → L → L, ∃ D : ℝ≥0,\n    (∀ x, F 0 x = x) ∧\n    (∀ x, F D x = ⊥) ∧\n    (∀ r s x, F (r + s) x = F r (F s x)) ∧\n    (∀ r, ∃ G : L → L, GaloisConnection (F r) G) ∧\n    (∀ r x, F r x = sSup ((fun t => F t x) '' Set.Ioi r))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (L : Type u) (_ : CompleteLattice L),\n    AgyingiGaba85.Realizable L ↔ AgyingiGaba85.HasAction L\n",
+    "state": "preparing",
+    "target_digest": "77511078cbc3fc1100779c1467a72ee52582a3b3ce123a0ac729bd09905db6a0"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton lattice qualifies. Empty carriers are excluded by the bottom element and by the empty double-ball family.",
+      "clause": "whole-specialization-lattice",
+      "conclusion": "The lattice occurs exactly if it admits the action in HasAction.",
+      "definitions": "Realizable uses a distance on the full lattice carrier. Transport along a lattice isomorphism preserves directed distances and ball intersections.",
+      "dependencies": "Problem 8.5 asks about the entire order. In §2 the authors supply the distance convention, and Corollary 3.5 supplies completeness.",
+      "hypotheses": "The candidate lattice already has a complete lattice structure.",
+      "nonvacuity": "The unit interval with its usual order realizes the directed distance max(x − y, 0).",
+      "quantifiers": "All complete lattices are quantified at arbitrary universe u.",
+      "scope_and_credit": "Collins Amburo Agyingi and Yaé Ulrich Gaba pose this question in arXiv:2611.32417v2, §8, p. 18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "D = 0 is allowed and forces a singleton lattice.",
+      "clause": "bounded-directed-distance",
+      "conclusion": "The zero relation agrees with exactly the order on L.",
+      "definitions": "NNReal comprises finite nonnegative reals. Reflexivity gives the zero diagonal. Vanishing in both directions gives equality by lattice antisymmetry.",
+      "dependencies": "ArXiv v2 §2, Quasi-metrics and Specialization order.",
+      "hypotheses": "The triangle inequality uses the ordered legs x to y and y to z.",
+      "nonvacuity": "On [0,1] the truncated-difference distance has uniform bound 1.",
+      "quantifiers": "A single d and finite bound D precede all points, ordered pairs and ordered triples.",
+      "scope_and_credit": "The frozen English and Chinese definitions use the same nonnegative values, orientation and bound as the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty, repeated and zero-radius constraints are represented. Repetition does not change either predicate, and the empty family requires one point.",
+      "clause": "double-ball-intersection",
+      "conclusion": "One z satisfies both directed inequalities at all centers.",
+      "definitions": "An indexed family gives a set by taking its range. Each set gives a family indexed by its subtype.",
+      "dependencies": "Equation (1) in §2 of arXiv v2 supplies the compatibility and intersection directions. Taking the set of triples uses only image and membership.",
+      "hypotheses": "The first radius of p and the second radius of q appear in the ordered compatibility inequality.",
+      "nonvacuity": "Bottom provides a witness for the empty family. On a singleton every family has its center in the intersection.",
+      "quantifiers": "Every set of triples and every ordered pair of its members enter the compatibility test.",
+      "scope_and_credit": "The two radii and their respective argument order match the authors' equation (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "D = 0 is admitted for the singleton.",
+      "clause": "identity-and-uniform-bottom",
+      "conclusion": "The action at radius zero is the identity, and a single finite radius D sends every point to bottom.",
+      "definitions": "F is indexed by every finite nonnegative real. The bottom is that of the input complete lattice.",
+      "dependencies": "Proposition 3.3 gives the copower formulas. The proof uses the cut F_r(x) ≤ y iff d(x,y) ≤ r.",
+      "hypotheses": "All four action laws constrain the same F.",
+      "nonvacuity": "Truncated subtraction on [0,1] gives identity at zero and the bottom map at 1.",
+      "quantifiers": "One family F and one D are chosen before quantifying over x.",
+      "scope_and_credit": "The action formulation is the Lean4Human characterization of the original classification question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The law includes either radius equal to zero.",
+      "clause": "additive-composition",
+      "conclusion": "The radius-indexed maps have additive composition.",
+      "definitions": "Composition applies F_s first and then F_r.",
+      "dependencies": "Proposition 3.3 and truncated subtraction in the necessity proof.",
+      "hypotheses": "Both factors come from the same family.",
+      "nonvacuity": "The cuts from the copower formula give the equality by comparing all upper bounds.",
+      "quantifiers": "The equality holds for all nonnegative r and s and all x.",
+      "scope_and_credit": "This law belongs to the local characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Preservation includes the empty join and hence bottom.",
+      "clause": "left-adjoints",
+      "conclusion": "Every radius map is a left adjoint.",
+      "definitions": "A Galois connection says F_r(x) ≤ y iff x ≤ G_r(y). On complete lattices this is equivalent to preserving arbitrary joins.",
+      "dependencies": "Proposition 3.3 gives powers and copowers. The proof derives the adjunction from their shared ball cut.",
+      "hypotheses": "The same original lattice order is used on both sides of the adjunction.",
+      "nonvacuity": "The reverse distance gives the right adjoint to the copower map.",
+      "quantifiers": "For each r a single G works for all x,y in L.",
+      "scope_and_credit": "The authors' power and copower formulas are credited as precursors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The law is imposed at zero and at all radii beyond the uniform bound.",
+      "clause": "right-limit-law",
+      "conclusion": "The value at r is the indicated join. This also makes the value antitone in r.",
+      "definitions": "Set.Ioi r is the strict upper ray in NNReal. The join is in L.",
+      "dependencies": "Problem 8.5 and the proof of the local characterization using the order on NNReal.",
+      "hypotheses": "No assumption of continuity for the lattice or any additional topology on it is imposed.",
+      "nonvacuity": "Real density is used in both cut arguments. The source interval example has this right limit law.",
+      "quantifiers": "Every r and x use the supremum over the images of all t strictly greater than r.",
+      "scope_and_credit": "The law recovers the exact distance cut in the converse and keeps all real radii in scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6125e8b30066fa768cf8310b30c03710510ea9a4975d204204a6b6be5a24b33a",
+  "repository": "lean4human/L4H-20261209-010232-1DA9-agyingi-gaba-2026-problem-8-5",
+  "reviewer_operation": "site-review-mmwQmSUqzEhU63a2xK7TS8jnXw5wYPQyBeqccdtTLEk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question is a classification of whole specialization orders. The frozen manuscript supplies an intrinsic lattice-side criterion without weakening realizability. Pulling back by a lattice isomorphism reduces realizability to a distance on L. The source definitions give exactly the quantifiers, radii and order in the target. From a realizing distance the copowers and powers give the cuts and adjunction, with the action laws following from those cuts. In the reverse direction the action gives closed radius cuts, and the infimum of the allowed radii defines the bounded distance. Composition proves the triangle inequality. A join of the forward-radius images gives the intersection point for any compatible family. The pinned source gives precursor results in Proposition 3.3, Corollary 3.5 and Theorem 3.9. The proof of the full equivalence independently compiles against the exact frozen target.",
+  "source_digest": "05defaacf7cf8f694fd7899d6f9249b222bc0cf6768cfa2c4a99070669da0f77",
+  "target_id": "proposition"
+}
