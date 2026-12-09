@@ -24,6 +24,30 @@
           "value": "刻画使用格的上确界和格上映射的复合，并以把一点送到另一点之下所需的最小半径恢复实现距离。"
         }
       },
+      "review": {
+        "boundary_cases": "Supports the empty family, empty join, zero radii and diameter zero. A complete lattice has a bottom and the singleton realizes the zero-distance case.",
+        "correspondence": {
+          "conclusion": "For every complete lattice L, the existence of a realizing distance is equivalent to the existence of the indicated action. A realizing distance is recovered as the least radius r such that F_r(x) ≤ y.",
+          "correspondence": "A lattice isomorphism transports the distance and double-ball condition to the carrier L. The zero-order equivalence ensures both the diagonal and T₀ separation. Taking the range of an indexed family as a set of triples preserves compatibility and intersection, including the empty family.",
+          "definitions": "Section 2 defines the order by vanishing distance and imposes the ordered two-radius compatibility rule and intersection in equation (1). The target uses finite nonnegative real values, one uniform bound, the triangle inequality and exactly the same zero relation and ordered ball condition.",
+          "hypotheses": "Each carrier L comes with an arbitrary complete lattice structure. The Realizable side quantifies over compatible bounded distances. The HasAction side quantifies over actions satisfying all four laws.",
+          "reviewer": "site-review-mmwQmSUqzEhU63a2xK7TS8jnXw5wYPQyBeqccdtTLEk",
+          "scope": "The characterization concerns the whole bounded space's specialization lattice. Problem 8.4 concerns modularity and occurrence of a sublattice. Problem 8.6 concerns fixed sets and ambient sublattices. The argument applies to all complete lattices, including infinite lattices, without distributivity or compactness assumptions.",
+          "source_statement": "ArXiv:2611.32417v2, §8, Problem 8.5, printed and PDF p. 18 asks which complete lattices occur up to lattice isomorphism as the specialization order of a bounded q-hyperconvex T₀-quasi-metric space. See https://arxiv.org/html/2611.32417v2#S8.Thmtheorem5."
+        },
+        "dependencies": "ArXiv v2 §2 equation (1), Proposition 3.3, Corollary 3.5 and §8 Problem 8.5. The independent solution compiled against the frozen target with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Arbitrary complete lattice on Type u, finite nonnegative real distances and radii (NNReal), and arbitrary sets of center/radii triples.",
+        "evidence": {
+          "audit_sha256": "144bdd2a166b08697ca3bd0fbc1bb2f492f03ad9e550a3641cfad9f4793382a6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6125e8b30066fa768cf8310b30c03710510ea9a4975d204204a6b6be5a24b33a"
+        },
+        "nonvacuity": "The singleton lattice and the usual real unit interval are realizable. On a two-element chain, applying the midpoint constraints to the positive directed distance from top to bottom would require a third point.",
+        "preparer": "site-publication-d123155e85f621c20465726450a8535b032fc7b0",
+        "reviewer": "site-review-mmwQmSUqzEhU63a2xK7TS8jnXw5wYPQyBeqccdtTLEk",
+        "source_sha256": "05defaacf7cf8f694fd7899d6f9249b222bc0cf6768cfa2c4a99070669da0f77",
+        "target_digest": "77511078cbc3fc1100779c1467a72ee52582a3b3ce123a0ac729bd09905db6a0"
+      },
       "source": {
         "authors": [
           "Collins Amburo Agyingi",
@@ -35,7 +59,7 @@
         "revision": "d123155e85f621c20465726450a8535b032fc7b0",
         "sha256": "05defaacf7cf8f694fd7899d6f9249b222bc0cf6768cfa2c4a99070669da0f77"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "77511078cbc3fc1100779c1467a72ee52582a3b3ce123a0ac729bd09905db6a0"
     }
   }
