@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-010232-1DA9-agyingi-gaba-2026-problem-8-5",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Which complete lattices occur, up to lattice isomorphism, as the specialization order of a bounded $q$-hyperconvex $T_0$-quasi-metric space?\n\nProve the following characterization. A complete lattice $L$ occurs exactly when there are maps $F_r:L\\to L$ for every $r\\ge 0$ and a finite $D\\ge 0$ with all of these properties.\n\n1. $F_0(x)=x$ and $F_D(x)=\\bot$ for all $x\\in L$.\n2. $F_{r+s}(x)=F_r(F_s(x))$ for all $r,s\\ge 0$ and $x\\in L$.\n3. Every $F_r$ is a left adjoint for the lattice order. In other words, there is a map $G_r:L\\to L$ with $F_r(x)\\le y$ if and only if $x\\le G_r(y)$ for all $x,y\\in L$. Equivalently, $F_r$ preserves arbitrary joins.\n4. $F_r(x)=\\bigvee_{t>r}F_t(x)$ for all $r\\ge 0$ and $x\\in L$.",
+          "title": "Agyingi–Gaba Problem 8.5 on complete lattices realized as specialization orders",
+          "value": "The criterion uses joins and compositions of maps of the lattice, and recovers a realizing distance from the least radius whose map sends one point below another."
+        },
+        "zh": {
+          "statement": "哪些完备格在格同构意义下可实现为有界 $q$-超凸 $T_0$ 拟度量空间的特化序？\n\n证明以下刻画。完备格 $L$ 可实现，当且仅当对每个 $r\\ge 0$ 存在映射 $F_r:L\\to L$，并存在有限的 $D\\ge 0$，使下列性质成立。\n\n1. 对任意 $x\\in L$，有 $F_0(x)=x$ 且 $F_D(x)=\\bot$。\n2. 对任意 $r,s\\ge 0$ 和 $x\\in L$，有 $F_{r+s}(x)=F_r(F_s(x))$。\n3. 每个 $F_r$ 都是格序的左伴随。即存在映射 $G_r:L\\to L$，对任意 $x,y\\in L$，$F_r(x)\\le y$ 当且仅当 $x\\le G_r(y)$。等价地，$F_r$ 保任意上确界。\n4. 对任意 $r\\ge 0$ 和 $x\\in L$，有 $F_r(x)=\\bigvee_{t>r}F_t(x)$。",
+          "title": "Agyingi–Gaba 问题 8.5：可实现为特化序的完备格",
+          "value": "刻画使用格的上确界和格上映射的复合，并以把一点送到另一点之下所需的最小半径恢复实现距离。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Collins Amburo Agyingi",
+          "Yaé Ulrich Gaba"
+        ],
+        "locator": "arXiv:2611.32417v2, §8, Problem 8.5, printed and PDF p. 18",
+        "path": "README.md",
+        "prior_credit": "Agyingi and Gaba give the power and copower formulas in Proposition 3.3, prove completeness of the specialization order in Corollary 3.5, and characterize q-hyperconvexity for a space with a given distance in Theorem 3.9. Codex for Lean4Human supplies the lattice characterization and its local Lean proof.",
+        "revision": "d123155e85f621c20465726450a8535b032fc7b0",
+        "sha256": "05defaacf7cf8f694fd7899d6f9249b222bc0cf6768cfa2c4a99070669da0f77"
+      },
+      "state": "preparing",
+      "target_digest": "77511078cbc3fc1100779c1467a72ee52582a3b3ce123a0ac729bd09905db6a0"
+    }
+  }
 }
